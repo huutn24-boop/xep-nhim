@@ -2,6 +2,10 @@
 
 Trò chơi ghép ba quân (Triple Match) từ **Màn 1 đến vô hạn (1 → ∞)** với **Sảnh chính chọn màn**, độ khó tăng dần (**Dễ → Trung bình → Khó → Siêu khó → Ác mộng → Vô tận**) và **18 hình dạng bàn chơi** khác nhau (Hình Vuông, Hình Tròn, Trái Tim, Dấu X, Chữ V, Kim Cương, Ngôi Sao, Bông Hoa, Cánh Bướm, Chữ Thập, Đồng Hồ Cát, Vương Miện, Mũi Tên, Vô Cực ∞, Mặt Trăng, Xoắn Ốc, Kim Tự Tháp, Mặt Nhím). Không cần cài thư viện hay chạy bước build.
 
+## Chơi trực tuyến
+
+Mở [Xếp Nhím](https://huutn24-boop.github.io/xep-nhim/).
+
 Các hình ảnh quân Nhím đã được tách nền, làm sắc nét và chuẩn hóa trong `assets/tiles/`, kết hợp thêm các sticker khu rừng cho các màn độ khó cao.
 
 ## Sảnh & Bậc màn chơi
