@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#24c7bd" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Xếp Nhím" />
+    <title>Xếp Nhím - Ghép ba vô hạn</title>
+    <link rel="icon" type="image/svg+xml" href="assets/tiles/tile-7.svg" />
+    <link rel="apple-touch-icon" href="assets/tiles/tile-6.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <!-- 1. SẢNH CHÍNH (LOBBY SCREEN) -->
+      <section class="screen lobby-screen" id="lobby-screen" aria-label="Sảnh chính">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark">🦔</span>
+            <div>
+              <p class="eyebrow">KHU RỪNG VUI VẺ</p>
+              <h1>Xếp Nhím</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="round-button sound-button" id="lobby-sound-toggle" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh (M)">🔊</button>
+            <div class="score-pill" aria-live="polite" title="Kỷ lục điểm">
+              <span>🏆</span><strong id="lobby-high-score">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="lobby-welcome">
+          <div class="welcome-card">
+            <div class="welcome-stickers" aria-hidden="true">
+              <img src="assets/tiles/tile-6.png" alt="" class="w-sticker w1" />
+              <img src="assets/tiles/tile-3.png" alt="" class="w-sticker w2" />
+              <img src="assets/tiles/tile-5.png" alt="" class="w-sticker w3" />
+              <img src="assets/tiles/tile-7.svg" alt="" class="w-sticker w4" />
+            </div>
+
+            <span class="welcome-pill">Ghép 3 quân • Màn 1 → ∞</span>
+            <h2>Chào mừng đến<br />Xếp Nhím!</h2>
+            <p class="welcome-desc">
+              Thu thập các cặp 3 quân giống nhau để dọn sạch bàn chơi qua nhiều hình dạng bí ẩn từ Dễ đến Siêu khó.
+            </p>
+
+            <div class="welcome-stats">
+              <div class="w-stat">
+                <span>Đã hoàn thành</span>
+                <strong id="lobby-completed-count">0 màn</strong>
+              </div>
+              <div class="w-stat">
+                <span>Đang mở tới</span>
+                <strong id="lobby-unlocked-level">Màn 1</strong>
+              </div>
+            </div>
+
+            <button class="primary-button welcome-start-btn" id="lobby-start-btn" type="button">
+              ▶ Bắt đầu
+            </button>
+          </div>
+
+          <p class="welcome-note">Nhấn "Bắt đầu" để chọn bậc màn chơi 🌿</p>
+        </div>
+      </section>
+
+      <!-- 2. MÀN CHỌN BẬC MÀN (STAGES SCREEN - SAU KHI ẤN BẮT ĐẦU) -->
+      <section class="screen stages-screen hidden" id="stages-screen" aria-label="Chọn bậc màn chơi">
+        <header class="topbar">
+          <div class="topbar-actions">
+            <button class="round-button home-button" id="stages-back-lobby" aria-label="Quay lại sảnh" title="Quay lại sảnh">🏠</button>
+          </div>
+
+          <div class="brand">
+            <span class="brand-mark">🦔</span>
+            <div>
+              <p class="eyebrow">CHỌN BẬC MÀN</p>
+              <h1>Hành Trình</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="round-button sound-button" id="stages-sound-toggle" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh (M)">🔊</button>
+            <div class="score-pill" aria-live="polite" title="Kỷ lục điểm">
+              <span>🏆</span><strong id="stages-high-score">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="stages-banner">
+          <div class="stages-banner-info">
+            <div class="hero-badges">
+              <span class="hero-chip" id="stages-current-tier">Dễ</span>
+              <span class="hero-chip shape-chip-mini" id="stages-current-shape">❓ Hình bí ẩn</span>
+            </div>
+            <strong id="stages-banner-title">Màn 1 đang sẵn sàng</strong>
+          </div>
+          <button class="primary-button stages-quick-btn" id="start-current-btn" type="button">
+            ▶ Chơi Màn 1
+          </button>
+        </div>
+
+        <section class="ladder-section" aria-label="Các bậc màn chơi">
+          <div class="ladder-header">
+            <h3>Các bậc màn</h3>
+            <div class="ladder-legend">
+              <span class="legend-item done">✓ Đã qua</span>
+              <span class="legend-item current">▶ Đang mở</span>
+              <span class="legend-item locked">🔒 Chưa chơi</span>
+            </div>
+          </div>
+
+          <div class="tier-tabs" id="tier-tabs" role="tablist" aria-label="Bậc độ khó"></div>
+
+          <div class="ladder-grid" id="ladder-grid"></div>
+
+          <div class="ladder-pager">
+            <button class="pager-btn" id="pager-prev" type="button" aria-label="Trang trước">◀ Trước</button>
+            <span class="pager-info" id="pager-info">Màn 1 – 12</span>
+            <button class="pager-btn" id="pager-next" type="button" aria-label="Trang sau">Sau ▶</button>
+          </div>
+        </section>
+
+        <div class="lobby-footer-bar">
+          <span class="lobby-hint-text">Vượt màn để mở khóa hình dạng mới 🌿</span>
+          <button class="ghost-danger-btn" id="reset-progress" type="button">Đặt lại</button>
+        </div>
+
+        <div class="lobby-toast hidden" id="lobby-toast" role="status"></div>
+      </section>
+
+      <!-- 3. BÀN CHƠI CHÍNH (GAME SCREEN) -->
+      <section class="screen play-screen hidden" id="play-screen" aria-label="Bàn chơi chính">
+        <header class="topbar">
+          <div class="topbar-actions">
+            <button class="round-button home-button" id="back-stages" aria-label="Về bậc màn" title="Chọn bậc màn">📋</button>
+            <button class="round-button" id="restart" aria-label="Chơi lại màn này" title="Chơi lại màn này (R)">↻</button>
+          </div>
+
+          <div class="brand">
+            <span class="brand-mark">🦔</span>
+            <div>
+              <p class="eyebrow">KHU RỪNG VUI VẺ</p>
+              <h1>Xếp Nhím</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="round-button sound-button" id="sound-toggle" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh (M)">🔊</button>
+            <div class="score-pill" aria-live="polite" title="Tổng điểm">
+              <span>⭐</span><strong id="score">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="level-strip" aria-label="Tiến độ màn chơi">
+          <button class="level-pill" id="level-pill" type="button" title="Nhấn để xem các bậc màn">
+            MÀN <strong id="level">1</strong>
+          </button>
+          <span class="difficulty-badge easy" id="difficulty-badge">Dễ</span>
+          <span class="shape-label" id="shape-label">🟦 Hình Vuông</span>
+          <div class="progress-track"><span id="progress"></span></div>
+          <span id="remaining">18 quân</span>
+        </section>
+
+        <section class="play-area" aria-label="Bàn chơi">
+          <div class="board" id="board"></div>
+          <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+        </section>
+
+        <section class="tray-section">
+          <div class="tray-heading">
+            <span>Khay của bạn <span class="combo-badge hidden" id="combo-badge">Combo x2</span></span>
+            <span class="tray-hint" id="tray-hint">0/7 ô đang dùng</span>
+          </div>
+          <div class="tray" id="tray" aria-label="Khay quân"></div>
+        </section>
+
+        <nav class="tool-row" aria-label="Công cụ trợ giúp">
+          <button class="tool-button" id="undo" aria-label="Hoàn tác" title="Hoàn tác (Z)">
+            <span class="tool-icon">↶</span><span class="tool-label">Hoàn tác</span><span class="tool-count" id="undo-count">8</span>
+          </button>
+          <button class="tool-button hint-button" id="hint" aria-label="Gợi ý nước đi" title="Gợi ý (H)">
+            <span class="tool-icon">💡</span><span class="tool-label">Gợi ý</span><span class="tool-count" id="hint-count">3</span>
+          </button>
+          <button class="tool-button shuffle-button" id="shuffle" aria-label="Xáo quân" title="Xáo quân (S)">
+            <span class="tool-icon">🔀</span><span class="tool-label">Xáo quân</span><span class="tool-count" id="shuffle-count">1</span>
+          </button>
+          <button class="tool-button extra-button" id="extra-slot" aria-label="Thêm một ô khay" title="Thêm ô khay (E)">
+            <span class="tool-icon">＋</span><span class="tool-label">Thêm ô</span><span class="tool-count" id="extra-count">1</span>
+          </button>
+        </nav>
+        <p class="footer-note" id="footer-note">Dọn lớp nổi để mở quân phía sau 🌿</p>
+      </section>
+
+      <div class="modal-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div class="result-card">
+          <div class="result-emoji" id="result-emoji">🎉</div>
+          <h2 id="result-title">Tuyệt vời!</h2>
+          <p id="result-message"></p>
+          <div class="result-stats" id="result-stats"></div>
+          <div class="modal-actions">
+            <button class="primary-button" id="play-again">Màn tiếp theo</button>
+            <button class="secondary-button" id="result-stages">📋 Xem các bậc màn</button>
+            <button class="secondary-button" id="result-lobby">🏠 Về sảnh</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="levels.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

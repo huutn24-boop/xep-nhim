@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="sp" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#8d5a3b"/>
+      <stop offset="100%" stop-color="#5a3520"/>
+    </radialGradient>
+    <radialGradient id="fc" cx="55%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffe7c8"/>
+      <stop offset="100%" stop-color="#f2c08f"/>
+    </radialGradient>
+  </defs>
+  <!-- Spines -->
+  <path d="M22 78 L12 64 L24 54 L16 38 L34 36 L34 18 L52 26 L64 12 L76 26 L94 18 L94 36 L112 38 L104 54 L116 64 L106 78 C108 98 92 108 64 108 C36 108 20 98 22 78 Z" fill="url(#sp)" stroke="#442614" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Face -->
+  <ellipse cx="64" cy="76" rx="34" ry="26" fill="url(#fc)"/>
+  <!-- Ears -->
+  <circle cx="38" cy="54" r="9" fill="#f2c08f" stroke="#5a3520" stroke-width="3"/>
+  <circle cx="38" cy="54" r="4.5" fill="#ff9fb2"/>
+  <circle cx="90" cy="54" r="9" fill="#f2c08f" stroke="#5a3520" stroke-width="3"/>
+  <circle cx="90" cy="54" r="4.5" fill="#ff9fb2"/>
+  <!-- Eyes -->
+  <circle cx="49" cy="72" r="5.5" fill="#2c1910"/>
+  <circle cx="51" cy="70" r="2" fill="#fff"/>
+  <circle cx="79" cy="72" r="5.5" fill="#2c1910"/>
+  <circle cx="81" cy="70" r="2" fill="#fff"/>
+  <!-- Cheeks -->
+  <ellipse cx="40" cy="82" rx="6" ry="3.8" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="88" cy="82" rx="6" ry="3.8" fill="#ff8fa3" opacity="0.7"/>
+  <!-- Nose & Smile -->
+  <ellipse cx="64" cy="80" rx="5.5" ry="4" fill="#3b2015"/>
+  <ellipse cx="65.5" cy="79" rx="1.6" ry="1" fill="#fff" opacity="0.6"/>
+  <path d="M57 87 Q64 93 71 87" fill="none" stroke="#5a3520" stroke-width="3" stroke-linecap="round"/>
+</svg>

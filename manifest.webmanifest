@@ -1,0 +1,22 @@
+{
+  "name": "Xếp Nhím - Ghép ba vô hạn",
+  "short_name": "Xếp Nhím",
+  "description": "Trò chơi ghép ba quân từ Màn 1 đến vô hạn với nhiều hình dạng và độ khó.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14261d",
+  "theme_color": "#24c7bd",
+  "icons": [
+    {
+      "src": "assets/tiles/tile-7.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/tiles/tile-6.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
