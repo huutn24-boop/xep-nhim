@@ -684,7 +684,7 @@ function getDifficultyProfile(level) {
       key: "easy",
       label: "Dễ",
       layers: level === 1 ? 2 : 3,
-      numTypes: Math.min(6, 3 + level), // 4, 5, 6
+      numTypes: ALL_TILE_TYPES.length,
       staggered: false,
       maxOpenIcons: 2,
       hardBias: 0.1,
@@ -696,7 +696,7 @@ function getDifficultyProfile(level) {
       key: "medium",
       label: "Trung bình",
       layers: level <= 5 ? 3 : 4,
-      numTypes: Math.min(9, 5 + Math.floor((level - 2) / 1)), // 7, 8, 9
+      numTypes: ALL_TILE_TYPES.length,
       staggered: level >= 5,
       maxOpenIcons: 3,
       hardBias: 0.42,
@@ -708,7 +708,7 @@ function getDifficultyProfile(level) {
       key: "hard",
       label: "Khó",
       layers: 4 + Math.floor((level - 8) / 3), // 4..5
-      numTypes: Math.min(12, 9 + Math.floor((level - 8) / 2)), // 9..11
+      numTypes: ALL_TILE_TYPES.length,
       staggered: true,
       maxOpenIcons: 4,
       hardBias: 0.72,
@@ -720,7 +720,7 @@ function getDifficultyProfile(level) {
       key: "super-hard",
       label: "Siêu khó",
       layers: Math.min(7, 5 + Math.floor((level - 14) / 4)), // 5..7
-      numTypes: Math.min(14, 12 + Math.floor((level - 14) / 4)), // 12..14
+      numTypes: ALL_TILE_TYPES.length,
       staggered: true,
       maxOpenIcons: 5,
       hardBias: 0.9,
@@ -733,7 +733,7 @@ function getDifficultyProfile(level) {
     key: "nightmare",
     label: level >= 40 ? "Vô tận" : "Ác mộng",
     layers: Math.min(9, 6 + (level % 3) + Math.min(2, tierCycle)),
-    numTypes: Math.min(23, 15 + Math.floor((level - 25) / 2)),
+    numTypes: ALL_TILE_TYPES.length,
     staggered: true,
     maxOpenIcons: 5,
     hardBias: 0.95,
@@ -771,6 +771,37 @@ function buildSideStacks(count, baseCols, baseRows, rand) {
   return coords;
 }
 
+function ensureMinimumTilesForImagePool(positions) {
+  const minimumTiles = ALL_TILE_TYPES.length * 3;
+  if (positions.length >= minimumTiles) return positions;
+
+  const minLayer = Math.min(...positions.map((position) => position.layer));
+  const supportPositions = positions
+    .filter((position) => position.layer === minLayer)
+    .filter(
+      (position, index, list) =>
+        list.findIndex((other) => other.x === position.x && other.y === position.y) === index,
+    )
+    .sort((a, b) => a.y - b.y || a.x - b.x);
+  if (supportPositions.length === 0) {
+    throw new Error("Cannot expand the board to include every tile image.");
+  }
+
+  const expanded = [...positions];
+  let layer = Math.max(...positions.map((position) => position.layer)) + 1;
+  while (expanded.length < minimumTiles) {
+    const remaining = minimumTiles - expanded.length;
+    expanded.push(
+      ...supportPositions.slice(0, remaining).map((position) => ({
+        ...position,
+        layer,
+      })),
+    );
+    layer++;
+  }
+  return expanded;
+}
+
 function generateSolvableTiles(config) {
   const rand = makeSeededRandom(config.level * 7919 + 104729);
   const generated = config.shape.generate({
@@ -798,6 +829,7 @@ function generateSolvableTiles(config) {
     }
   }
 
+  positions = ensureMinimumTilesForImagePool(positions);
   positions = adjustToMultipleOfThree(positions, generated.cols, generated.rows, rand);
 
   // Select icon types for this level
