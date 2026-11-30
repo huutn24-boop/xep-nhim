@@ -6,7 +6,6 @@ const ALL_TILE_TYPES = [
   { id: "tile-5", label: "Nhím nháy mắt", src: "assets/tiles/tile-5.png" },
   { id: "tile-6", label: "Nhím thả tim", src: "assets/tiles/tile-6.png" },
   { id: "tile-7", label: "Bé Nhím", src: "assets/tiles/tile-7.svg" },
-  { id: "tile-8", label: "Dâu tây", src: "assets/tiles/tile-8.svg" },
   { id: "tile-9", label: "Nấm đỏ", src: "assets/tiles/tile-9.svg" },
   { id: "tile-10", label: "Hoa anh đào", src: "assets/tiles/tile-10.svg" },
   { id: "tile-11", label: "Hạt dẻ", src: "assets/tiles/tile-11.svg" },
