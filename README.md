@@ -6,7 +6,7 @@ Trò chơi ghép ba quân (Triple Match) từ **Màn 1 đến vô hạn (1 → �
 
 Mở [Xếp Nhím](https://huutn24-boop.github.io/xep-nhim/).
 
-Các hình ảnh quân Nhím đã được tách nền, làm sắc nét và chuẩn hóa trong `assets/tiles/`, kết hợp thêm các sticker khu rừng cho các màn độ khó cao.
+Các hình ảnh quân Nhím đã được tách nền, làm sắc nét và chuẩn hóa trong `assets/tiles/`, kết hợp thêm các sticker khu rừng cho các màn độ khó cao. Từ Màn 25, chín sticker cảm xúc mới lần lượt xuất hiện trong bộ quân.
 
 ## Sảnh & Bậc màn chơi
 

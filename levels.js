@@ -13,6 +13,15 @@ const ALL_TILE_TYPES = [
   { id: "tile-12", label: "Cỏ bốn lá", src: "assets/tiles/tile-12.svg" },
   { id: "tile-13", label: "Ngôi sao", src: "assets/tiles/tile-13.svg" },
   { id: "tile-14", label: "Mật ong", src: "assets/tiles/tile-14.svg" },
+  { id: "tile-15", label: "Nhím tạo dáng chữ V", src: "assets/tiles/tile-15.png" },
+  { id: "tile-16", label: "Nhím bối rối", src: "assets/tiles/tile-16.png" },
+  { id: "tile-17", label: "Nhím hào hứng", src: "assets/tiles/tile-17.png" },
+  { id: "tile-18", label: "Nhím thích thú", src: "assets/tiles/tile-18.png" },
+  { id: "tile-19", label: "Nhím gửi tim", src: "assets/tiles/tile-19.png" },
+  { id: "tile-20", label: "Nhím chu môi", src: "assets/tiles/tile-20.png" },
+  { id: "tile-21", label: "Nhím bất ngờ", src: "assets/tiles/tile-21.png" },
+  { id: "tile-22", label: "Nhím giận dữ", src: "assets/tiles/tile-22.png" },
+  { id: "tile-23", label: "Nhím hạnh phúc", src: "assets/tiles/tile-23.png" },
 ];
 
 function overlapXY(a, b) {
@@ -724,7 +733,7 @@ function getDifficultyProfile(level) {
     key: "nightmare",
     label: level >= 40 ? "Vô tận" : "Ác mộng",
     layers: Math.min(9, 6 + (level % 3) + Math.min(2, tierCycle)),
-    numTypes: 14,
+    numTypes: Math.min(23, 15 + Math.floor((level - 25) / 2)),
     staggered: true,
     maxOpenIcons: 5,
     hardBias: 0.95,
